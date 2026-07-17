@@ -71,7 +71,7 @@ body {
 }
 
 .hero {
-  background-image: url('../img/bank-tree.jpeg');
+  background-image: url("../img/bank-tree.jpeg");
   background-position: 0 -50px;
   background-size: cover;
   background-repeat: no-repeat;
@@ -288,4 +288,10 @@ body {
   .transaction-button {
     width: 200px;
   }
+}
+
+.sign-in-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
 }
