@@ -15,7 +15,7 @@ export const SignIn = () => {
   }
 
   return (
-    <div className="sign-in-container">
+    <div className="page-container">
       <nav className="main-nav">
         <a className="main-nav-logo" href="./index.html">
           <img

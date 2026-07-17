@@ -21,6 +21,13 @@ body {
   background-color: #12002b;
 }
 
+.page-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  /* height: 100%; */
+}
+
 .sr-only {
   border: 0 !important;
   clip: rect(1px, 1px, 1px, 1px) !important; /* 1 */
@@ -288,10 +295,4 @@ body {
   .transaction-button {
     width: 200px;
   }
-}
-
-.sign-in-container {
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
 }
