@@ -28,22 +28,6 @@ export const Homepage = () => {
   ];
   return (
     <div classNameName="page-container">
-      <nav className="main-nav">
-        <a className="main-nav-logo" href="./index.html">
-          <img
-            className="main-nav-logo-image"
-            src="./img/argentBankLogo.png"
-            alt="Argent Bank Logo"
-          />
-          <h1 className="sr-only">Argent Bank</h1>
-        </a>
-        <div>
-          <a className="main-nav-item" href="./sign-in.html">
-            <i className="fa fa-user-circle"></i>
-            Sign In
-          </a>
-        </div>
-      </nav>
       <main>
         <div className="hero">
           <section className="hero-content">
@@ -63,9 +47,6 @@ export const Homepage = () => {
           ))}
         </section>
       </main>
-      <footer class="footer">
-        <p class="footer-text">Copyright 2020 Argent Bank</p>
-      </footer>
     </div>
   );
 };
