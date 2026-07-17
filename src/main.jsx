@@ -4,10 +4,12 @@ import "./main.css";
 // import App from "./App.jsx";
 import { SignIn } from "./features/signIn/SignIn.jsx";
 import { Profile } from "./features/profile/Profile.jsx";
+import { Homepage } from "./features/homepage/Homepage.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     {/* <SignIn /> */}
-    <Profile />
+    {/* <Profile /> */}
+    <Homepage />
   </StrictMode>,
 );
