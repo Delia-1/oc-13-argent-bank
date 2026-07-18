@@ -1,19 +1,42 @@
+import ReactDOM from "react-dom/client";
+import { createBrowserRouter, RouterProvider } from "react-router";
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
 import "./main.css";
-// import App from "./App.jsx";
+import App from "./App.jsx";
+
 import { SignIn } from "./features/signIn/SignIn.jsx";
 import { Profile } from "./features/profile/Profile.jsx";
-import { Header } from "./features/components/Header.jsx";
-import { Footer } from "./features/components/Footer.js";
 import { Homepage } from "./features/homepage/Homepage.jsx";
 
-createRoot(document.getElementById("root")).render(
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <App />,
+    //error elem
+    children: [
+      {
+        path: "homepage",
+        element: <Homepage />,
+      },
+      {
+        path: "signIn",
+        element: <SignIn />,
+      },
+      {
+        path: "profile",
+        // path: "profile/:userId",
+        element: <Profile />,
+      },
+      // {
+      //   path: "*",
+      //   element: <ErrorPage />,
+      // },
+    ],
+  },
+]);
+
+ReactDOM.createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <Header />
-    <Homepage />
-    {/* <SignIn />
-    <Profile /> */}
-    <Footer />
+    <RouterProvider router={router} />
   </StrictMode>,
 );

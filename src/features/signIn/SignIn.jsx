@@ -1,17 +1,18 @@
 import argentBankLogo from "../../assets/argentBankLogo.png";
+import { useNavigate } from "react-router";
 
 export const SignIn = () => {
-  function handleSubmit(e) {
-    // Prevent the browser from reloading the page
-    e.preventDefault();
+  let navigate = useNavigate();
 
-    // Read the form data
+  function handleSubmit(e) {
+    e.preventDefault();
     const form = e.target;
     const formData = new FormData(form);
     const username = formData.get("username");
     const password = formData.get("password");
     const persistUser = formData.get("remember-me");
-    alert(`You searched for '${username}-${password}-'`);
+
+    navigate("/profile");
   }
 
   return (
@@ -33,15 +34,9 @@ export const SignIn = () => {
               <input type="checkbox" name="remember-me" />
               <label htmlFor="remember-me">Remember me</label>
             </div>
-            {/* <!-- PLACEHOLDER DUE TO STATIC SITE --> */}
-            {/* <a href="./user.html" className="sign-in-button">
-              Sign In
-            </a> */}
-            {/* <!-- SHOULD BE THE BUTTON BELOW --> */}
             <button type="submit" className="sign-in-button">
               Sign In
             </button>
-            {/* <!--  --> */}
           </form>
         </section>
       </main>

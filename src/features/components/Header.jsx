@@ -1,38 +1,39 @@
 import argentBankLogo from "../../assets/argentBankLogo.png";
-// import useSearchParam
+import { Link, useLocation } from "react-router";
+
 
 // check du param por afficher la bonne variante de header
 export const Header = () => {
+  let location = useLocation();
+
   return (
     <nav className="main-nav">
-      <a className="main-nav-logo" href="./index.html">
+      <Link className="main-nav-logo" to="/homepage">
         <img
           className="main-nav-logo-image"
           src={argentBankLogo}
           alt="Argent Bank Logo"
         />
         <h1 className="sr-only">Argent Bank</h1>
-      </a>
-
+      </Link>
+      {location.pathname !== "/profile" ? (
       <div>
-        <a className="main-nav-item" href="./sign-in.html">
+          <Link className="main-nav-item" to="/signIn">
           <i className="fa fa-user-circle"></i>
           Sign In
-        </a>
+          </Link>
+        </div>
+      ) : (
+        <div>
+          <Link className="main-nav-item" to="/profile">
+            <i className="fa fa-user-circle"></i>
+            {firstName}
+          </Link>
+          <Link className="main-nav-item" to="./homepage">
+            <i className="fa fa-sign-out"></i>
+            Sign Out
+          </Link>
       </div>
     </nav>
   );
 };
-
-//Login code dans profile
-
-//   <div>
-//         <a className="main-nav-item" href="./user.html">
-//           <i className="fa fa-user-circle"></i>
-//           {/* {username} */}Tony
-//         </a>
-//         <a className="main-nav-item" href="./index.html">
-//           <i className="fa fa-sign-out"></i>
-//           Sign Out
-//         </a>
-//       </div>

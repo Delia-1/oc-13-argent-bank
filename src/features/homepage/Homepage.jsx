@@ -27,7 +27,7 @@ export const Homepage = () => {
     },
   ];
   return (
-    <div classNameName="page-container">
+    <div className="page-container">
       <main>
         <div className="hero">
           <section className="hero-content">
