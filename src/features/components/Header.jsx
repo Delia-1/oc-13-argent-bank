@@ -1,10 +1,13 @@
 import argentBankLogo from "../../assets/argentBankLogo.png";
 import { Link, useLocation } from "react-router";
+import { updateName } from "../profile/profileSlice";
+import { useSelector } from "react-redux";
 
-
-// check du param por afficher la bonne variante de header
+// subscribe au getName dans le cas ou logged in
+// subscribe au loggedIn
 export const Header = () => {
   let location = useLocation();
+  const firstName = useSelector((state) => state.profile.firstName)
 
   return (
     <nav className="main-nav">
@@ -17,10 +20,10 @@ export const Header = () => {
         <h1 className="sr-only">Argent Bank</h1>
       </Link>
       {location.pathname !== "/profile" ? (
-      <div>
+        <div>
           <Link className="main-nav-item" to="/signIn">
-          <i className="fa fa-user-circle"></i>
-          Sign In
+            <i className="fa fa-user-circle"></i>
+            Sign In
           </Link>
         </div>
       ) : (
@@ -33,7 +36,8 @@ export const Header = () => {
             <i className="fa fa-sign-out"></i>
             Sign Out
           </Link>
-      </div>
+        </div>
+      )}
     </nav>
   );
 };

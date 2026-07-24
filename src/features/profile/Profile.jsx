@@ -1,6 +1,15 @@
 import { Transaction } from "./components/Transaction";
+import { useDispatch, useSelector } from "react-redux";
+import { updateName } from "./profileSlice";
+import { useState } from "react";
 
 export const Profile = () => {
+  const [formOpened, setFormOpenened] = useState(false);
+  const firstName = useSelector((state) => state.profile.firstName);
+  const lastName = useSelector((state) => state.profile.lastName);
+
+  const dispatch = useDispatch();
+
   const transactionData = [
     {
       key: 1,
@@ -22,7 +31,22 @@ export const Profile = () => {
     },
   ];
 
-  const handleEdit = () => {};
+  function handleEdit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const formData = new FormData(form);
+    const firstName = formData.get("firstName");
+    const lastName = formData.get("lastName");
+    const payload = {
+      firstName: firstName,
+      lastName: lastName,
+    };
+    //envoi du payload au check api --> async thunk
+    if (payload) {
+      dispatch(updateName(payload));
+    }
+    setFormOpenened(false);
+  }
 
   return (
     <div className="page-container">
@@ -31,11 +55,45 @@ export const Profile = () => {
           <h1>
             Welcome back
             <br />
-            Tony Jarvis!
+            {firstName} {lastName}
           </h1>
-          <button className="edit-button" onClick={handleEdit}>
-            Edit Name
-          </button>
+          {!formOpened ? (
+            <button
+              className="edit-button"
+              onClick={() => setFormOpenened(true)}
+            >
+              Edit Name
+            </button>
+          ) : (
+            <form onSubmit={handleEdit} className="form-profile">
+              <div className="inputs-section">
+                <div className="input-wrapper-profile">
+                  <label htmlFor="firstName" className="sr-only">
+                    firstName
+                  </label>
+                  <input type="text" name="firstName" placeholder={firstName} />
+                </div>
+                <div className="input-wrapper-profile">
+                  <label htmlFor="lastName" className="sr-only">
+                    lastName
+                  </label>
+                  <input type="text" name="lastName" placeholder={lastName} />
+                </div>
+              </div>
+              <div className="btns-section">
+                <button type="submit" className="save-button">
+                  Save
+                </button>
+                <button
+                  type="button"
+                  className="cancel-button"
+                  onClick={() => setFormOpenened(false)}
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          )}
         </div>
         <h2 className="sr-only">Accounts</h2>
         {transactionData.map((transaction) => {
