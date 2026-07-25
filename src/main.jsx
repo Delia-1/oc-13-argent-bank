@@ -4,9 +4,14 @@ import { StrictMode } from "react";
 import "./main.css";
 import App from "./App.jsx";
 
+import { store, persistor } from "./store.js";
+import { Provider } from "react-redux";
+
 import { SignIn } from "./features/signIn/SignIn.jsx";
 import { Profile } from "./features/profile/Profile.jsx";
 import { Homepage } from "./features/homepage/Homepage.jsx";
+import { PersistGate } from "redux-persist/integration/react";
+// import { PersistGate } from "redux-persist/lib/integration/react";
 
 const router = createBrowserRouter([
   {
@@ -37,6 +42,10 @@ const router = createBrowserRouter([
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <Provider store={store}>
+      <PersistGate loading={null} persistor={persistor}>
+        <RouterProvider router={router} />
+      </PersistGate>
+    </Provider>
   </StrictMode>,
 );
