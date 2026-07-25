@@ -30,20 +30,14 @@
 // }
 
 // getName action to have a global state --> user in header to display the user name if logedIn
-const profileMockedData = {
-  id: "6a47ab4c3c8509849a1bcd0e",
-  firstName: "Tony",
-  lastName: "Stark",
-  email: "tony@stark.com",
-};
 
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  id: "",
+  //   id: "",
   firstName: "",
   lastName: "",
-  email: "",
+  //   email: "",
 };
 
 const profileSlice = createSlice({
@@ -51,15 +45,18 @@ const profileSlice = createSlice({
   initialState,
   reducers: {
     updateName(state, { payload } = payload) {
-      console.log("payload", payload);
       state.firstName = payload.firstName;
       state.lastName = payload.lastName;
+    },
+    setProfile(state, { payload }) {
+      state.id = payload.id;
+      state.firstName = payload.firstName;
+      state.lastName = payload.lastName;
+      state.email = payload.email;
     },
   },
 });
 
-console.log("profileSlice", profileSlice);
-
-export const { updateName } = profileSlice.actions;
+export const { updateName, setProfile } = profileSlice.actions;
 
 export default profileSlice.reducer;

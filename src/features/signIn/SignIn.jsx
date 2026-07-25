@@ -1,18 +1,36 @@
 import argentBankLogo from "../../assets/argentBankLogo.png";
 import { useNavigate } from "react-router";
+import { useDispatch, useSelector } from "react-redux";
+import { setToken } from "./signInSlice";
+import { setProfile } from "../profile/profileSlice";
+import { loginApiMocked, getProfileAPIMocked } from "../../api/auth";
+import { useState } from "react";
 
 export const SignIn = () => {
   let navigate = useNavigate();
+  const dispatch = useDispatch();
+  const [isUserPersisted, setIsUserPersisted] = useState(false);
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     const form = e.target;
     const formData = new FormData(form);
-    const username = formData.get("username");
+    const email = formData.get("email");
     const password = formData.get("password");
+
     const persistUser = formData.get("remember-me");
 
-    navigate("/profile");
+    try {
+      const token = loginApiMocked(email, password);
+      dispatch(setToken(token));
+
+      const profile = getProfileAPIMocked(email);
+      dispatch(setProfile(profile));
+
+      navigate("/profile");
+    } catch (error) {
+      console.error("Login failed", error.message);
+    }
   }
 
   return (
@@ -24,7 +42,7 @@ export const SignIn = () => {
           <form onSubmit={handleSubmit}>
             <div className="input-wrapper">
               <label htmlFor="username">Username</label>
-              <input type="text" name="username" />
+              <input type="text" name="email" />
             </div>
             <div className="input-wrapper">
               <label htmlFor="password">Password</label>

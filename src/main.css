@@ -14,7 +14,7 @@ body {
 }
 
 .main {
-  flex: 1;
+  height: 100vh;
 }
 
 .bg-dark {
@@ -24,8 +24,7 @@ body {
 .page-container {
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  /* height: 100%; */
+  height: 100%;
 }
 
 .sr-only {
@@ -214,6 +213,7 @@ body {
   justify-content: center;
   border-top: 2px solid #ccc;
   padding: 2rem 0 1.5rem;
+  height: 1.4rem;
 }
 
 .footer-text {
@@ -264,6 +264,42 @@ body {
   color: #fff;
   font-weight: bold;
   padding: 10px;
+}
+
+.form-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.inputs-section {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+.inputs-section input {
+  padding: 5px;
+  font-size: 1.2rem;
+}
+.inputs-section input::placeholder {
+  color: #888;
+  font-size: 1.2 rem;
+  font-style: italic;
+}
+
+.btns-section {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.btns-section button {
+  border-color: #00bc77;
+  background-color: #00bc77;
+  color: #fff;
+  font-weight: bold;
+  padding: 5px;
+  width: 5rem;
 }
 
 .header {
