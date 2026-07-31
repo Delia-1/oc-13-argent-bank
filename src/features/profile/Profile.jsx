@@ -1,14 +1,24 @@
 import { Transaction } from "./components/Transaction";
 import { useDispatch, useSelector } from "react-redux";
 import { updateName } from "./profileSlice";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router";
 
 export const Profile = () => {
   const [formOpened, setFormOpenened] = useState(false);
+  const navigate = useNavigate();
   const firstName = useSelector((state) => state.profile.firstName);
   const lastName = useSelector((state) => state.profile.lastName);
+  const isLogged = useSelector((state) => state.signIn.isLogged);
+  const token = useSelector((state) => state.signIn.token);
 
   const dispatch = useDispatch();
+
+  useEffect(() => {
+    if (!isLogged || !token) {
+      navigate("/");
+    }
+  }, [isLogged, token, navigate]);
 
   const transactionData = [
     {
@@ -41,7 +51,6 @@ export const Profile = () => {
       firstName: firstName,
       lastName: lastName,
     };
-    //envoi du payload au check api --> async thunk
     if (payload) {
       dispatch(updateName(payload));
     }

@@ -1,7 +1,7 @@
 import argentBankLogo from "../../assets/argentBankLogo.png";
 import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchProfileByToken, isLogged } from "./signInSlice";
+import { fetchProfileByToken } from "./signInSlice";
 import { setProfile } from "../profile/profileSlice";
 import { login, getProfileAPIMocked } from "../../api/auth";
 import { useState } from "react";
@@ -18,7 +18,6 @@ export const SignIn = () => {
     const formData = new FormData(form);
     const email = formData.get("email");
     const password = formData.get("password");
-
     const persistUser = formData.get("remember-me");
 
     try {
@@ -26,7 +25,6 @@ export const SignIn = () => {
 
       const response = await login(payload);
       const token = response.body.token;
-      localStorage.setItem("authToken", token);
       await dispatch(fetchProfileByToken(token));
       navigate("/profile");
     } catch (error) {
