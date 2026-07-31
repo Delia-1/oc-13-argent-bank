@@ -12,12 +12,12 @@ export const Header = () => {
   const firstName = useSelector((state) => state.profile.firstName);
   const handleLogout = () => {
     dispatch(logout());
-    navigate("/homepage");
+    navigate("/");
   };
 
   return (
     <nav className="main-nav">
-      <Link className="main-nav-logo" to="/homepage">
+      <Link className="main-nav-logo" to="/">
         <img
           className="main-nav-logo-image"
           src={argentBankLogo}
@@ -33,7 +33,7 @@ export const Header = () => {
           </Link>
         </div>
       ) : (
-        <div>
+        <div className="signin-group-nav">
           <Link className="main-nav-item" to="/profile">
             <i className="fa fa-user-circle"></i>
             {firstName}

@@ -20,7 +20,7 @@ const router = createBrowserRouter([
     //error elem
     children: [
       {
-        path: "homepage",
+        path: "/",
         element: <Homepage />,
       },
       {
