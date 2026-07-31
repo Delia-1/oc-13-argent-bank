@@ -13,8 +13,10 @@ export function fetchProfileByToken(token) {
       const response = await fetchProfile(token);
       dispatch(isLogged());
       dispatch(setProfile(response.body));
+      return response;
     } catch (error) {
       console.error("Fetch Profile failed", error.message);
+      throw error;
     }
   };
 }
