@@ -1,35 +1,39 @@
-//Post user/login --> Envoi du payload d'infos user pour la connection
-// {  "email": "string",
-//   "password": "string"
-// }
-// --> Reponse
-// {
-//   "token": "string"
-// }
-
 import { createSlice } from "@reduxjs/toolkit";
+import { fetchProfile } from "../../api/auth";
+import { setProfile } from "../profile/profileSlice";
+import { useNavigate } from "react-router";
 
 const initialState = {
-  token: "",
   isLogged: false,
 };
+
+export function fetchProfileByToken(token) {
+  return async function fetchProfileByTokenThunk(dispatch, getState) {
+    try {
+      const response = await fetchProfile(token);
+      dispatch(isLogged());
+      dispatch(setProfile(response.body));
+    } catch (error) {
+      console.error("Fetch Profile failed", error.message);
+    }
+  };
+}
 
 const signInSlice = createSlice({
   name: "signIn",
   initialState,
   reducers: {
-    setToken(state, { payload }) {
-      state.token = payload;
-      state.isLogged = true;
-    },
     logout(state) {
-      state.token = "";
+      localStorage.removeItem("authToken");
       state.isLogged = false;
+    },
+    isLogged(state) {
+      state.isLogged = true;
     },
   },
 });
 
-export const { setToken, logout } = signInSlice.actions;
+export const { logout, isLogged } = signInSlice.actions;
 
 export default signInSlice.reducer;
 // en state local (useState)

@@ -1,9 +1,9 @@
 import argentBankLogo from "../../assets/argentBankLogo.png";
 import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
-import { setToken } from "./signInSlice";
+import { fetchProfileByToken, isLogged } from "./signInSlice";
 import { setProfile } from "../profile/profileSlice";
-import { loginApiMocked, getProfileAPIMocked } from "../../api/auth";
+import { login, getProfileAPIMocked } from "../../api/auth";
 import { useState } from "react";
 
 export const SignIn = () => {
@@ -17,16 +17,15 @@ export const SignIn = () => {
     const formData = new FormData(form);
     const email = formData.get("email");
     const password = formData.get("password");
+    const payload = { email: email, password: password };
 
     const persistUser = formData.get("remember-me");
 
     try {
-      const token = loginApiMocked(email, password);
-      dispatch(setToken(token));
-
-      const profile = getProfileAPIMocked(email);
-      dispatch(setProfile(profile));
-
+      const response = await login(payload);
+      const token = response.body.token;
+      localStorage.setItem("authToken", token);
+      dispatch(fetchProfileByToken(token));
       navigate("/profile");
     } catch (error) {
       console.error("Login failed", error.message);
@@ -42,11 +41,15 @@ export const SignIn = () => {
           <form onSubmit={handleSubmit}>
             <div className="input-wrapper">
               <label htmlFor="username">Username</label>
-              <input type="text" name="email" />
+              <input type="text" name="email" defaultValue="tony@stark.com" />
             </div>
             <div className="input-wrapper">
               <label htmlFor="password">Password</label>
-              <input type="password" name="password" />
+              <input
+                type="password"
+                name="password"
+                defaultValue="password123"
+              />
             </div>
             <div className="input-remember">
               <input type="checkbox" name="remember-me" />

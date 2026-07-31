@@ -1,13 +1,19 @@
 import argentBankLogo from "../../assets/argentBankLogo.png";
-import { Link, useLocation } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { updateName } from "../profile/profileSlice";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { logout } from "../signIn/signInSlice";
 
-// subscribe au getName dans le cas ou logged in
-// subscribe au loggedIn
 export const Header = () => {
   let location = useLocation();
-  const firstName = useSelector((state) => state.profile.firstName)
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const firstName = useSelector((state) => state.profile.firstName);
+  const handleLogout = () => {
+    dispatch(logout());
+    navigate("/homepage");
+  };
 
   return (
     <nav className="main-nav">
@@ -32,10 +38,10 @@ export const Header = () => {
             <i className="fa fa-user-circle"></i>
             {firstName}
           </Link>
-          <Link className="main-nav-item" to="./homepage">
+          <button className="main-nav-item" onClick={handleLogout}>
             <i className="fa fa-sign-out"></i>
             Sign Out
-          </Link>
+          </button>
         </div>
       )}
     </nav>
