@@ -11,6 +11,7 @@ import { SignIn } from "./features/signIn/SignIn.jsx";
 import { Profile } from "./features/profile/Profile.jsx";
 import { Homepage } from "./features/homepage/Homepage.jsx";
 import { PersistGate } from "redux-persist/integration/react";
+import { profileLoader } from "./utils/loaders.js";
 // import { PersistGate } from "redux-persist/lib/integration/react";
 
 const router = createBrowserRouter([
@@ -31,6 +32,7 @@ const router = createBrowserRouter([
         path: "profile",
         // path: "profile/:userId",
         element: <Profile />,
+        loader: profileLoader,
       },
       // {
       //   path: "*",
