@@ -1,18 +1,18 @@
 import { Transaction } from "./components/Transaction";
-import { useDispatch, useSelector } from "react-redux";
-import { updateName } from "./profileSlice";
+import { useSelector } from "react-redux";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
+import { useUpdateName } from "../../hooks/useUpdateName";
 
 export const Profile = () => {
   const [formOpened, setFormOpenened] = useState(false);
   const navigate = useNavigate();
+  const updateNameHook = useUpdateName();
+
   const firstName = useSelector((state) => state.profile.firstName);
   const lastName = useSelector((state) => state.profile.lastName);
   const isLogged = useSelector((state) => state.signIn.isLogged);
   const token = useSelector((state) => state.signIn.token);
-
-  const dispatch = useDispatch();
 
   useEffect(() => {
     if (!isLogged || !token) {
@@ -41,20 +41,21 @@ export const Profile = () => {
     },
   ];
 
-  function handleEdit(e) {
+  async function handleEdit(e) {
     e.preventDefault();
     const form = e.target;
     const formData = new FormData(form);
-    const firstName = formData.get("firstName");
-    const lastName = formData.get("lastName");
-    const payload = {
-      firstName: firstName,
-      lastName: lastName,
-    };
-    if (payload) {
-      dispatch(updateName(payload));
+
+    try {
+      await updateNameHook.updateUserName(
+        formData.get("firstName"),
+        formData.get("lastName"),
+        token,
+      );
+      setFormOpenened(false);
+    } catch (error) {
+      console.error("Update name failed", error.message);
     }
-    setFormOpenened(false);
   }
 
   return (
