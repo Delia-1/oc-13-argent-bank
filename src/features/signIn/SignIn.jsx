@@ -1,32 +1,19 @@
 import argentBankLogo from "../../assets/argentBankLogo.png";
-import { useNavigate } from "react-router";
-import { useDispatch, useSelector } from "react-redux";
-import { fetchProfileByToken } from "./signInSlice";
-import { setProfile } from "../profile/profileSlice";
-import { login, getProfileAPIMocked } from "../../api/auth";
 import { useState } from "react";
-import UserService from "../../services/UserService";
+import { useAuth } from "../../hooks/useAuth";
 
 export const SignIn = () => {
-  let navigate = useNavigate();
-  const dispatch = useDispatch();
+  const auth = useAuth();
   const [isUserPersisted, setIsUserPersisted] = useState(false);
 
   async function handleSubmit(e) {
     e.preventDefault();
     const form = e.target;
     const formData = new FormData(form);
-    const email = formData.get("email");
-    const password = formData.get("password");
     const persistUser = formData.get("remember-me");
 
     try {
-      const payload = UserService.prepareLoginPayload(email, password);
-
-      const response = await login(payload);
-      const token = response.body.token;
-      await dispatch(fetchProfileByToken(token));
-      navigate("/profile");
+      await auth.loginUser(formData.get("email"), formData.get("password"));
     } catch (error) {
       console.error("Login failed", error.message);
     }
