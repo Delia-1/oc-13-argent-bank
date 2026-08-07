@@ -5,7 +5,6 @@ import { useNavigate } from "react-router";
 
 const initialState = {
   token: "",
-  isLogged: false,
 };
 
 export function fetchProfileByToken(token) {
@@ -27,11 +26,9 @@ const signInSlice = createSlice({
   initialState,
   reducers: {
     logUser(state, { payload }) {
-      state.isLogged = true;
       state.token = payload;
     },
     logout(state) {
-      state.isLogged = false;
       state.token = "";
     },
   },

@@ -40,7 +40,7 @@ class UserService {
 
   prepareUpdateNamePayload(firstName, lastName) {
     if (!firstName || !lastName) {
-      throw new Error("Invalid email");
+      throw new Error("Invalid name");
     }
 
     const nameRegex = /^[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[ '-][A-Za-zÀ-ÖØ-ÿ]+)*$/;

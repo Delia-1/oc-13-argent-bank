@@ -1,25 +1,23 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  id: "",
   firstName: "",
   lastName: "",
-  email: "",
+  error: null,
+  loading: false,
 };
 
 const profileSlice = createSlice({
   name: "profile",
   initialState,
   reducers: {
-    updateName(state, { payload } = payload) {
+    updateName(state, { payload }) {
       state.firstName = payload.firstName;
       state.lastName = payload.lastName;
     },
     setProfile(state, { payload }) {
-      state.id = payload.id;
       state.firstName = payload.firstName;
       state.lastName = payload.lastName;
-      state.email = payload.email;
     },
   },
 });

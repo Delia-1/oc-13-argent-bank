@@ -11,14 +11,15 @@ export const Profile = () => {
 
   const firstName = useSelector((state) => state.profile.firstName);
   const lastName = useSelector((state) => state.profile.lastName);
-  const isLogged = useSelector((state) => state.signIn.isLogged);
   const token = useSelector((state) => state.signIn.token);
+  const signIn = useSelector((state) => state.signIn);
+
 
   useEffect(() => {
-    if (!isLogged || !token) {
+    if (!token) {
       navigate("/");
     }
-  }, [isLogged, token, navigate]);
+  }, [token, navigate]);
 
   const transactionData = [
     {
