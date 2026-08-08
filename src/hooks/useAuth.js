@@ -2,6 +2,7 @@ import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router";
 import { fetchProfileByToken } from "../features/profile/profileSlice";
 import UserService from "../services/UserService";
+import { setError } from "../features/profile/profileSlice";
 
 export const useAuth = () => {
   const dispatch = useDispatch();
@@ -13,7 +14,8 @@ export const useAuth = () => {
       await dispatch(fetchProfileByToken(token));
       navigate("/profile");
     } catch (error) {
-      console.error("Login failed", error.message);
+      dispatch(setError(error.message));
+      throw error;
     }
   };
   return { loginUser };

@@ -1,6 +1,7 @@
 import { useDispatch } from "react-redux";
 import UserService from "../services/UserService";
 import { updateName } from "../features/profile/profileSlice";
+import { setError, clearError } from "../features/profile/profileSlice";
 
 export const useUpdateName = () => {
   const dispatch = useDispatch();
@@ -14,9 +15,11 @@ export const useUpdateName = () => {
       );
       if (response.status === 200) {
         dispatch(updateName(response.payload));
+        dispatch(clearError());
       }
     } catch (error) {
-      console.error("Login failed", error.message);
+      dispatch(setError(error.message));
+      throw error;
     }
   };
   return { updateUserName };

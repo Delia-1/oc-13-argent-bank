@@ -55,7 +55,7 @@ export const updateUserName = async (payload, token) => {
     }
 
     return await response.json();
-  } catch {
+  } catch (error) {
     console.error(error.message);
     throw error;
   }

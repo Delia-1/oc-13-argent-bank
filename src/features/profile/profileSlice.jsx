@@ -32,14 +32,23 @@ const profileSlice = createSlice({
     updateName(state, { payload }) {
       state.firstName = payload.firstName;
       state.lastName = payload.lastName;
+      state.error = null;
     },
     setProfile(state, { payload }) {
       state.firstName = payload.firstName;
       state.lastName = payload.lastName;
+      state.error = null;
+    },
+    setError(state, { payload }) {
+      state.error = payload;
+    },
+    clearError(state) {
+      state.error = null;
     },
   },
 });
 
-export const { updateName, setProfile } = profileSlice.actions;
+export const { updateName, setProfile, setError, clearError } =
+  profileSlice.actions;
 
 export default profileSlice.reducer;

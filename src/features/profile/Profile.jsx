@@ -3,6 +3,7 @@ import { useSelector } from "react-redux";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { useUpdateName } from "../../hooks/useUpdateName";
+import { setError } from "./profileSlice";
 
 export const Profile = () => {
   const [formOpened, setFormOpenened] = useState(false);
@@ -13,8 +14,7 @@ export const Profile = () => {
   const lastName = useSelector((state) => state.profile.lastName);
   const token = useSelector((state) => state.signIn.token);
   const signIn = useSelector((state) => state.signIn);
-
-
+  const error = useSelector((state) => state.profile.error);
   useEffect(() => {
     if (!token) {
       navigate("/");
@@ -55,7 +55,7 @@ export const Profile = () => {
       );
       setFormOpenened(false);
     } catch (error) {
-      console.error("Update name failed", error.message);
+      throw error;
     }
   }
 
@@ -103,6 +103,7 @@ export const Profile = () => {
                   Cancel
                 </button>
               </div>
+              {error ? <small className="error-message">{error}</small> : null}
             </form>
           )}
         </div>

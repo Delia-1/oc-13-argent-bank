@@ -1,10 +1,13 @@
 import argentBankLogo from "../../assets/argentBankLogo.png";
 import { useState } from "react";
 import { useAuth } from "../../hooks/useAuth";
+import { setError } from "../profile/profileSlice";
 
 export const SignIn = () => {
   const auth = useAuth();
   const [isUserPersisted, setIsUserPersisted] = useState(false);
+  const dispatch = useDispatch();
+  const error = useSelector((state) => state.profile.error);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -16,6 +19,7 @@ export const SignIn = () => {
       await auth.loginUser(formData.get("email"), formData.get("password"));
     } catch (error) {
       console.error("Login failed", error.message);
+      throw error;
     }
   }
 
@@ -45,6 +49,7 @@ export const SignIn = () => {
             <button type="submit" className="sign-in-button">
               Sign In
             </button>
+            {error ? <small className="error-message">{error}</small> : null}
           </form>
         </section>
       </main>
