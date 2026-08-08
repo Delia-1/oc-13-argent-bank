@@ -1,6 +1,6 @@
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router";
-import { fetchProfileByToken } from "../features/signIn/signInSlice";
+import { fetchProfileByToken } from "../features/profile/profileSlice";
 import UserService from "../services/UserService";
 
 export const useAuth = () => {

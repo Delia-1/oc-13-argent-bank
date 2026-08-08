@@ -3,7 +3,7 @@ import { Header } from "./features/components/Header.jsx";
 import { Footer } from "./features/components/Footer.js";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
-import { fetchProfileByToken } from "./features/signIn/signInSlice.jsx";
+import { fetchProfileByToken } from "./features/profile/profileSlice.jsx";
 
 function App() {
   const dispatch = useDispatch();
@@ -14,7 +14,7 @@ function App() {
       dispatch(fetchProfileByToken(token));
     }
   }, [token]);
-  
+
   return (
     <>
       <Header />
