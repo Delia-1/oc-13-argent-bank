@@ -1,22 +1,30 @@
 import argentBankLogo from "../../assets/argentBankLogo.png";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAuth } from "../../hooks/useAuth";
-import { setError } from "../profile/profileSlice";
+import { useDispatch, useSelector } from "react-redux";
+import { clearError } from "../profile/profileSlice";
 
 export const SignIn = () => {
   const auth = useAuth();
-  const [isUserPersisted, setIsUserPersisted] = useState(false);
   const dispatch = useDispatch();
+  const [isUserPersisted, setIsUserPersisted] = useState(false);
   const error = useSelector((state) => state.profile.error);
+
+  useEffect(() => {
+    dispatch(clearError());
+  }, [dispatch]);
 
   async function handleSubmit(e) {
     e.preventDefault();
     const form = e.target;
     const formData = new FormData(form);
-    const persistUser = formData.get("remember-me");
-
+    const isUserPersisted = formData.get("remember-me") === "true";
     try {
-      await auth.loginUser(formData.get("email"), formData.get("password"));
+      await auth.loginUser(
+        formData.get("email"),
+        formData.get("password"),
+        isUserPersisted,
+      );
     } catch (error) {
       console.error("Login failed", error.message);
       throw error;
@@ -43,7 +51,7 @@ export const SignIn = () => {
               />
             </div>
             <div className="input-remember">
-              <input type="checkbox" name="remember-me" />
+              <input type="checkbox" name="remember-me" value="true" />
               <label htmlFor="remember-me">Remember me</label>
             </div>
             <button type="submit" className="sign-in-button">

@@ -3,8 +3,8 @@ import { useNavigate } from "react-router";
 
 const initialState = {
   token: "",
+  expiration: null,
 };
-
 
 const signInSlice = createSlice({
   name: "signIn",
@@ -16,9 +16,12 @@ const signInSlice = createSlice({
     logout(state) {
       state.token = "";
     },
+    setTokenExpiration(state, { payload }) {
+      state.expiration = payload;
+    },
   },
 });
 
-export const { logout, logUser } = signInSlice.actions;
+export const { logUser, logout, setTokenExpiration } = signInSlice.actions;
 
 export default signInSlice.reducer;

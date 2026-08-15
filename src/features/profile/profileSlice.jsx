@@ -15,7 +15,6 @@ export function fetchProfileByToken(token) {
       const response = await fetchProfile(token);
       dispatch(logUser(token));
       dispatch(setProfile(response.body));
-      dispatch(clearError());
       return response;
     } catch (error) {
       console.error("Fetch Profile failed", error.message);

@@ -3,7 +3,6 @@ import { useSelector } from "react-redux";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { useUpdateName } from "../../hooks/useUpdateName";
-import { setError } from "./profileSlice";
 
 export const Profile = () => {
   const [formOpened, setFormOpenened] = useState(false);
