@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { fetchProfile } from "../../api/auth";
+import { fetchProfile } from "../../api/userApi";
 import { logUser } from "../signIn/signInSlice";
 
 const initialState = {

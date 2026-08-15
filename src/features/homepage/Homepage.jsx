@@ -1,7 +1,7 @@
 import { FeatureItem } from "./components/FeatureItem";
-import chatIcon from "../../assets/icon-chat.png";
-import moneyIcon from "../../assets/icon-money.png";
-import securityIcon from "../../assets/icon-security.png";
+import chatIcon from "../../styles/assets/icon-chat.png";
+import moneyIcon from "../../styles/assets/icon-money.png";
+import securityIcon from "../../styles/assets/icon-security.png";
 
 export const Homepage = () => {
   const featureItems = [

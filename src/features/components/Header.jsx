@@ -1,4 +1,4 @@
-import argentBankLogo from "../../assets/argentBankLogo.png";
+import argentBankLogo from "../../styles/assets/argentBankLogo.png";
 import { Link, useLocation, useNavigate } from "react-router";
 import { updateName } from "../profile/profileSlice";
 import { useDispatch, useSelector } from "react-redux";

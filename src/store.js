@@ -19,7 +19,6 @@ const localPersistConfig = {
   key: "root",
   version: 1,
   storage,
-  // whitelist: ["signIn"],
 };
 
 const rootReducer = combineReducers({

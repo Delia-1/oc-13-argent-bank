@@ -1,4 +1,4 @@
-import argentBankLogo from "../../assets/argentBankLogo.png";
+import argentBankLogo from "../../styles/assets/argentBankLogo.png";
 import { useState, useEffect } from "react";
 import { useAuth } from "../../hooks/useAuth";
 import { useDispatch, useSelector } from "react-redux";

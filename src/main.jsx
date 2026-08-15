@@ -1,7 +1,7 @@
 import ReactDOM from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router";
 import { StrictMode } from "react";
-import "./main.css";
+import "./styles/main.css";
 import App from "./App.jsx";
 
 import { store, persistor } from "./store.js";
@@ -16,7 +16,6 @@ const router = createBrowserRouter([
   {
     path: "/",
     element: <App />,
-    //error elem
     children: [
       {
         path: "/",
@@ -30,10 +29,6 @@ const router = createBrowserRouter([
         path: "profile",
         element: <Profile />,
       },
-      // {
-      //   path: "*",
-      //   element: <ErrorPage />,
-      // },
     ],
   },
 ]);
