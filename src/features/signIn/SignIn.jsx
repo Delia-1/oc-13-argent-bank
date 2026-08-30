@@ -40,15 +40,11 @@ export const SignIn = () => {
           <form onSubmit={handleSubmit}>
             <div className="input-wrapper">
               <label htmlFor="username">Username</label>
-              <input type="text" name="email" defaultValue="tony@stark.com" />
+              <input type="text" name="email" />
             </div>
             <div className="input-wrapper">
               <label htmlFor="password">Password</label>
-              <input
-                type="password"
-                name="password"
-                defaultValue="password123"
-              />
+              <input type="password" name="password" />
             </div>
             <div className="input-remember">
               <input type="checkbox" name="remember-me" value="true" />
