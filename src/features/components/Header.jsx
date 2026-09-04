@@ -1,15 +1,17 @@
 import argentBankLogo from "../../styles/assets/argentBankLogo.png";
-import { Link, useLocation, useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { updateName } from "../profile/profileSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../signIn/signInSlice";
 
 export const Header = () => {
-  let location = useLocation();
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const firstName = useSelector((state) => state.profile.firstName);
+  const token = useSelector((state) => state.signIn.token);
+  const isAuthent = token !== "";
+
   const handleLogout = () => {
     dispatch(logout());
     navigate("/");
@@ -25,14 +27,7 @@ export const Header = () => {
         />
         <h1 className="sr-only">Argent Bank</h1>
       </Link>
-      {location.pathname !== "/profile" ? (
-        <div>
-          <Link className="main-nav-item" to="/signIn">
-            <i className="fa fa-user-circle"></i>
-            Sign In
-          </Link>
-        </div>
-      ) : (
+      {isAuthent ? (
         <div className="signin-group-nav">
           <Link className="main-nav-item" to="/profile">
             <i className="fa fa-user-circle"></i>
@@ -42,6 +37,13 @@ export const Header = () => {
             <i className="fa fa-sign-out"></i>
             Sign Out
           </button>
+        </div>
+      ) : (
+        <div>
+          <Link className="main-nav-item" to="/signIn">
+            <i className="fa fa-user-circle"></i>
+            Sign In
+          </Link>
         </div>
       )}
     </nav>
